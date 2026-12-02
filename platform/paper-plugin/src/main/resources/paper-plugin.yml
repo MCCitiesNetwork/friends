@@ -1,0 +1,36 @@
+name: Friends
+version: "${version}"
+main: com.minecraftcitiesnetwork.friends.paper.FriendsPlugin
+api-version: "26.3"
+author: Technofied
+description: Friends, friend requests, favourites and statuses.
+
+dependencies:
+  server:
+    Namebook:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Nexo:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+# Every permission is declared here with a description and a default.
+permissions:
+  friends.command.friend:
+    description: Use /friend to manage friends, requests, your status and your settings.
+    default: true
+  friends.command.menu:
+    description: Open the friends menus with /f.
+    default: true
+  friends.command.removestatus.others:
+    description: Clear another player's status with /friend removestatus <player>.
+    default: op
+  friends.command.reload:
+    description: Reload config.yml and messages.yml with /friend reload.
+    default: op

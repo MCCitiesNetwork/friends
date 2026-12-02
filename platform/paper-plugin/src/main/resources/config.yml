@@ -1,0 +1,19 @@
+# The settings a player starts with when they first join.
+default-settings:
+  allow-requests: true
+  notify-on-join: true
+  show-last-seen: true
+# The longest status a player may set, in characters, from 1 to 64.
+# The database column holds at most 64, so a larger number is treated as 64.
+status-max-length: 64
+
+join-messages:
+  # Tell a joining player how many friends are online when at least this many are.
+  online-friends-minimum: 1
+  # Tell a joining player about open friend requests when they have at least this many.
+  requests-minimum: 1
+
+# How many rows /friend list and /friend requests show per page.
+pagination:
+  friends-per-page: 8
+  requests-per-page: 8

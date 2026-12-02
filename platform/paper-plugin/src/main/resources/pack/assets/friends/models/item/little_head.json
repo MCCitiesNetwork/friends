@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "particle": "minecraft:block/soul_sand"
+  },
+  "gui_light": "front",
+  "display": {
+    "gui": {
+      "rotation": [
+        180,
+        0,
+        0
+      ],
+      "translation": [
+        16,
+        -24,
+        0
+      ],
+      "scale": [
+        2,
+        2,
+        2
+      ]
+    }
+  }
+}

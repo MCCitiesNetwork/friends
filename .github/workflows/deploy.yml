@@ -1,0 +1,71 @@
+name: Deploy API
+
+# Publishes friends-api (only the api module; the plugin jar never goes to Maven):
+# - a push to main publishes the snapshot, when gradle.properties holds a -SNAPSHOT version;
+# - a published GitHub release publishes that release, whose tag must equal the version, and
+#   attaches the plugin jar to the release.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+# write: a release run attaches the plugin jar to the release. Nothing else is written.
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check the version
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION=$(sed -n 's/^version[[:space:]]*=[[:space:]]*//p' gradle.properties)
+          # A release must publish the version its tag names. A push or manual run has no tag.
+          if [ -n "${TAG}" ] && [ "${TAG}" != "${VERSION}" ]; then
+            echo "::error::Release tag ${TAG} does not match version ${VERSION} in gradle.properties."
+            exit 1
+          fi
+          # The release commit reaches main before its GitHub release; only the release publishes it.
+          if [ "${{ github.event_name }}" = "push" ] && [[ "${VERSION}" != *-SNAPSHOT ]]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # ubuntu-latest has Docker, which the Testcontainers database tests need. A failing suite
+      # blocks the publish.
+      - name: Build and test
+        if: steps.version.outputs.publish == 'true'
+        run: ./gradlew build
+
+      # The URL comes from friends-publish: snapshots or releases on maven.minecraftcitiesnetwork.com.
+      - name: Publish
+        if: steps.version.outputs.publish == 'true'
+        run: ./gradlew :api:publishMavenPublicationToDeployRepository
+        env:
+          ORG_GRADLE_PROJECT_deployUsername: ${{ secrets.MAVEN_USERNAME }}
+          ORG_GRADLE_PROJECT_deployPassword: ${{ secrets.MAVEN_PASSWORD }}
+
+      # Server owners, and other plugins' live tests, download the plugin from the release itself.
+      - name: Attach the plugin jar to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "${TAG}" "platform/paper-plugin/build/libs/friends-paper-${TAG}.jar"

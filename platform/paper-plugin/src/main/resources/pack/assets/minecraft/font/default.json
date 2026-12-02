@@ -1,0 +1,64 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\uef0f": -18
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "friends:gui/friends.png",
+      "ascent": 37,
+      "height": 256,
+      "chars": [
+        "\uef00"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "friends:gui/requests.png",
+      "ascent": 37,
+      "height": 256,
+      "chars": [
+        "\uef01"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "friends:gui/settings.png",
+      "ascent": 37,
+      "height": 256,
+      "chars": [
+        "\uef02"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "friends:gui/settings2.png",
+      "ascent": 37,
+      "height": 256,
+      "chars": [
+        "\uef03"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "friends:gui/profile.png",
+      "ascent": 37,
+      "height": 256,
+      "chars": [
+        "\uef04"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "friends:gui/change_status.png",
+      "ascent": 37,
+      "height": 256,
+      "chars": [
+        "\uef05"
+      ]
+    }
+  ]
+}

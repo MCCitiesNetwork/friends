@@ -1,0 +1,10 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+.DS_Store
+# The production archive in the project root must never be committed.
+*.tar.gz
+*.jar
+!gradle/wrapper/gradle-wrapper.jar

@@ -1,0 +1,43 @@
+# Development MariaDB for the local runServer test server.
+#
+# Start it with `docker compose -f compose.dev.yml up -d --wait` before
+# `./gradlew :platform:paper-plugin:runServer`, and point
+# run/plugins/Friends/database.yml at mariadb://localhost:3308/friends.
+#
+# This is a DEVELOPMENT database. The credentials are deliberately trivial and
+# port 3308 is published on this machine — do not reuse this file for anything
+# reachable from outside your machine.
+name: friends-dev
+
+services:
+  mariadb:
+    # Pinned to the same image the Testcontainers-backed tests use
+    # (core DatabaseTestBase) so dev and test run one engine.
+    image: mariadb:11.7
+    container_name: friends-dev-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: friends
+      MARIADB_USER: friends
+      MARIADB_PASSWORD: friends
+      MARIADB_ROOT_PASSWORD: root
+    ports:
+      # Host port 3308, not 3306 or Namebook's 3307, so this can run beside
+      # another dev database. Matches the url in run/plugins/Friends/database.yml.
+      - "3308:3306"
+    volumes:
+      # Named volume, so data survives a restart.
+      # `docker compose -f compose.dev.yml down -v` drops it for a clean schema.
+      - friends-dev-db:/var/lib/mysql
+    healthcheck:
+      # Ships with the mariadb image. `--connect` alone returns healthy before
+      # InnoDB has finished recovery, which lets the server race a DB that
+      # cannot yet serve queries.
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  friends-dev-db:

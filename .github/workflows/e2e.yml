@@ -1,0 +1,28 @@
+name: Live-server tests
+
+# Separate from build.yml: these start MariaDB and a Paper 26.3 server with 1.21.11 bots, take
+# about a minute, and download the server and ViaVersion on first use.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: gradle/actions/setup-gradle@v4
+      # startE2eDatabase brings up compose.dev.yml's MariaDB before the server starts.
+      - run: ./gradlew :platform:paper-plugin:plugwrightTest --no-configuration-cache
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-server-log
+          path: platform/paper-plugin/src/test/e2e/generated/local/run/logs/latest.log

@@ -1,0 +1,267 @@
+# Friends messages, in MiniMessage: https://docs.advntr.dev/minimessage/format.html
+#
+# <green> something happened   <red> something did not   <yellow> a state you are in
+# <gold> the player acted on    <white> a live value or a command to type
+# <gray> a hint                 <dark_gray> structure only
+#
+# <prefix> is on lines that stand alone, not on rows inside a listing.
+# Placeholders each message offers are listed in the comment above it. Their values are
+# inserted as plain text, so a name or status can never add formatting or click actions.
+prefix: '<red>Friends <dark_gray>»<reset>'
+
+common:
+  players-only: '<prefix> <red>Only players can use this.'
+  # <player>: the name as typed
+  never-joined: '<prefix> <gold><player></gold> <red>has never been online.'
+  not-yourself: '<prefix> <red>You cannot do that to yourself.'
+  error: '<prefix> <red>Something went wrong. Please try again later.'
+  # Shown in place of a name no source knows.
+  unknown-name: '<gray>Unknown player'
+
+help:
+  lines:
+    - '<dark_gray><st>          </st> <yellow>Friends <dark_gray><st>          </st>'
+    - '<white>/friend add \<player> <dark_gray>- <gray>send a friend request'
+    - '<white>/friend accept \<player> <dark_gray>- <gray>accept a request'
+    - '<white>/friend deny \<player> <dark_gray>- <gray>deny a request'
+    - '<white>/friend remove \<player> <dark_gray>- <gray>end a friendship'
+    - '<white>/friend favourite \<player> <dark_gray>- <gray>mark or unmark a favourite'
+    - '<white>/friend list [page] <dark_gray>- <gray>your friends'
+    - '<white>/friend requests [page] <dark_gray>- <gray>your open requests'
+    - '<white>/friend status \<text> <dark_gray>- <gray>set your status'
+    - '<white>/friend removestatus <dark_gray>- <gray>clear your status'
+    - '<white>/friend toggleinvites <dark_gray>- <gray>allow or block friend requests'
+    - '<white>/friend togglenotifies <dark_gray>- <gray>join and leave messages'
+    - '<white>/friend togglelastseen <dark_gray>- <gray>show or hide when you were last online'
+
+request:
+  # <player>
+  sent: '<prefix> <green>You sent a friend request to <gold><player></gold>.'
+  # <player>, <accept> and <deny>: clickable buttons
+  received: '<prefix> <gold><player></gold> <green>sent you a friend request. <accept> <deny>'
+  # <player>
+  already-friends: '<prefix> <red>You are already friends with <gold><player></gold>.'
+  # <player>
+  already-requested: '<prefix> <red>You already sent <gold><player></gold> a friend request.'
+  # <player>, <accept>, <deny>
+  they-requested-you: '<prefix> <gold><player></gold> <yellow>already sent you a friend request. <accept> <deny>'
+  # <player>
+  blocks-requests: '<prefix> <gold><player></gold> <red>does not accept friend requests.'
+  accept-button: '<green>[Accept]'
+  deny-button: '<red>[Deny]'
+
+accept:
+  # <player>
+  accepted: '<prefix> <gold><player></gold> <green>is now your friend.'
+  # <player>: who accepted
+  accepted-other: '<prefix> <gold><player></gold> <green>accepted your friend request.'
+  # <player>
+  no-request: '<prefix> <red>You have no friend request from <gold><player></gold>.'
+
+deny:
+  # <player>
+  denied: '<prefix> <green>You denied <gold><player></gold><green>''s friend request.'
+  # <player>: who denied
+  denied-other: '<prefix> <gold><player></gold> <red>denied your friend request.'
+  # <player>
+  no-request: '<prefix> <red>You have no friend request from <gold><player></gold>.'
+
+remove:
+  # <player>
+  removed: '<prefix> <gold><player></gold> <green>is no longer your friend.'
+  # <player>: who removed
+  removed-other: '<prefix> <gold><player></gold> <red>removed you from their friends.'
+  # <player>
+  not-friends: '<prefix> <gold><player></gold> <red>is not your friend.'
+
+favourite:
+  # <player>
+  added: '<prefix> <green>You marked <gold><player></gold> as a favourite.'
+  # <player>
+  removed: '<prefix> <green><gold><player></gold> is no longer a favourite.'
+  # <player>
+  not-friends: '<prefix> <gold><player></gold> <red>is not your friend.'
+
+status:
+  # <status>
+  set: '<prefix> <green>Your status is now <white><status></white>.'
+  cleared: '<prefix> <green>Your status has been removed.'
+  # <max>: the most characters allowed
+  too-long: '<prefix> <red>Your status is too long. At most <white><max></white> characters.'
+  # <player>: whose status staff cleared
+  cleared-other: '<prefix> <green>You removed <gold><player></gold><green>''s status.'
+  cleared-by-staff: '<prefix> <yellow>A staff member removed your status.'
+
+setting:
+  requests-on: '<prefix> <green>Friend requests are now <yellow>allowed</yellow>.'
+  requests-off: '<prefix> <green>Friend requests are now <yellow>blocked</yellow>.'
+  notify-on: '<prefix> <green>Join and leave messages are now <yellow>on</yellow>.'
+  notify-off: '<prefix> <green>Join and leave messages are now <yellow>off</yellow>.'
+  last-seen-on: '<prefix> <green>Your friends can now see when you were last online.'
+  last-seen-off: '<prefix> <green>Your friends can no longer see when you were last online.'
+
+list:
+  # <page>, <pages>
+  header: '<dark_gray><st>          </st> <yellow>Your friends <gray>(<white><page></white>/<white><pages></white>) <dark_gray><st>          </st>'
+  # <favourite>: the favourite marker or nothing, <friend>, <time>: how long they have been online
+  online: '<favourite><gold><friend> <dark_gray>- <green>online <gray>for <white><time>'
+  # <favourite>, <friend>, <time>: how long ago they left, or the hidden text
+  offline: '<favourite><gold><friend> <dark_gray>- <red>offline <gray>for <white><time>'
+  favourite-marker: '<dark_gray>[<red>❤</red>]</dark_gray> '
+  empty: '<prefix> <yellow>You have no friends yet. Add one with <white>/friend add \<player></white>.'
+  # <page>
+  no-such-page: '<prefix> <red>There is no page <white><page></white>.'
+  # <previous>, <next>: clickable arrows, or nothing on the first and last page
+  footer: '<dark_gray><st>               </st> <previous> <next> <dark_gray><st>               </st>'
+  previous: '<white>« Previous'
+  next: '<white>Next »'
+
+requests:
+  # <page>, <pages>
+  header: '<dark_gray><st>          </st> <yellow>Open requests <gray>(<white><page></white>/<white><pages></white>) <dark_gray><st>          </st>'
+  # <player>, <accept>, <deny>
+  row: '<dark_gray>- <gold><player></gold> <accept> <deny>'
+  empty: '<prefix> <yellow>You have no open friend requests.'
+  # <page>
+  no-such-page: '<prefix> <red>There is no page <white><page></white>.'
+  # <previous>, <next>
+  footer: '<dark_gray><st>               </st> <previous> <next> <dark_gray><st>               </st>'
+  previous: '<white>« Previous'
+  next: '<white>Next »'
+
+time:
+  # Shown instead of a time when a friend hides when they were last online.
+  hidden: 'hidden'
+  # <count> in each
+  seconds-one: '<count> second'
+  seconds-many: '<count> seconds'
+  minutes-one: '<count> minute'
+  minutes-many: '<count> minutes'
+  hours-one: '<count> hour'
+  hours-many: '<count> hours'
+  days-one: '<count> day'
+  days-many: '<count> days'
+  years-one: '<count> year'
+  years-many: '<count> years'
+
+notify:
+  # <player>
+  joined: '<prefix> <gold><player></gold> <green>is now online.'
+  # <player>
+  left: '<prefix> <gold><player></gold> <red>is now offline.'
+
+join:
+  # <count>
+  online-friends-one: '<prefix> <green><white><count></white> friend is online.'
+  online-friends-many: '<prefix> <green><white><count></white> friends are online.'
+  # <count>
+  requests-one: '<prefix> <yellow>You have <white><count></white> open friend request. <gray>/friend requests'
+  requests-many: '<prefix> <yellow>You have <white><count></white> open friend requests. <gray>/friend requests'
+
+reload:
+  done: '<prefix> <green>Reloaded config.yml and messages.yml.'
+  failed: '<prefix> <red>Reload failed; the previous settings are still in use. See the console.'
+
+# Text that PlaceholderAPI placeholders return, as plain text: formatting here is dropped.
+placeholder:
+  # %friends_status% for a player without a status
+  no-status: 'No status'
+
+# Item names and lore in the /f menus. Lore is a list, one entry per line. An empty line is
+# written '<gray>': blank list entries are dropped when the file is read.
+gui:
+  back: '<red>Back'
+  previous: '<yellow>Previous page'
+  next: '<yellow>Next page'
+  favourite-marker: '<gray>[<red>❤</red>]</gray> '
+  no-status: 'No status'
+  main:
+    # <player>
+    own-info: '<gold><player>'
+    # <time>: how long you have been online, <status>
+    own-info-lore:
+      - '<gray>'
+      - '<gray>Online for'
+      - '<yellow>→ <white><time>'
+      - '<gray>'
+      - '<gray>Your status'
+      - '<yellow>→ <white><status>'
+    settings: '<red>Settings'
+    requests: '<aqua>Friend requests'
+    # <count>
+    requests-lore:
+      - '<gray>'
+      - '<gray>Open requests'
+      - '<yellow>→ <white><count>'
+    sort: '<gold>Sorting'
+    # <order>: the current order
+    sort-lore:
+      - '<gray>'
+      - '<gray>Current order'
+      - '<yellow>→ <white><order>'
+      - '<gray>'
+      - '<gray>Left-click for the next order.'
+      - '<red>Right-click <gray>to reverse it.'
+    # <favourite>: the marker or nothing, <player>
+    friend-online: '<green><favourite><player>'
+    friend-offline: '<red><favourite><player>'
+    # <time>, <status>, <since>: how long you have been friends
+    friend-online-lore:
+      - '<gray>'
+      - '<gray>Online for'
+      - '<yellow>→ <white><time>'
+      - '<gray>'
+      - '<gray>Status'
+      - '<yellow>→ <white><status>'
+      - '<gray>'
+      - '<gray>Friends for'
+      - '<yellow>→ <white><since>'
+    friend-offline-lore:
+      - '<gray>'
+      - '<gray>Last seen'
+      - '<yellow>→ <white><time></white> <gray>ago'
+      - '<gray>'
+      - '<gray>Status'
+      - '<yellow>→ <white><status>'
+      - '<gray>'
+      - '<gray>Friends for'
+      - '<yellow>→ <white><since>'
+  sort:
+    favourites: 'Favourites first'
+    alphabetical: 'Alphabetical'
+    last-seen: 'Last seen'
+    friends-since: 'Longest friendships'
+  requests:
+    # <player>
+    head: '<gray><player>'
+    # <time>: how long ago it was sent
+    head-lore:
+      - '<gray>'
+      - '<gray>Sent'
+      - '<yellow>→ <white><time></white> <gray>ago'
+    # <player>
+    accept: '<green>Accept <player>''s request'
+    deny: '<red>Deny <player>''s request'
+  settings:
+    requests-on: '<gold>Friend requests'
+    requests-on-lore: ['<gray>', '<gray>Currently', '<yellow>→ <green>allowed']
+    requests-off: '<gold>Friend requests'
+    requests-off-lore: ['<gray>', '<gray>Currently', '<yellow>→ <red>blocked']
+    notify-on: '<gold>Join and leave messages'
+    notify-on-lore: ['<gray>', '<gray>Currently', '<yellow>→ <green>on']
+    notify-off: '<gold>Join and leave messages'
+    notify-off-lore: ['<gray>', '<gray>Currently', '<yellow>→ <red>off']
+    last-seen-on: '<gold>Show when you were last online'
+    last-seen-on-lore: ['<gray>', '<gray>Currently', '<yellow>→ <green>shown']
+    last-seen-off: '<gold>Show when you were last online'
+    last-seen-off-lore: ['<gray>', '<gray>Currently', '<yellow>→ <red>hidden']
+  profile:
+    # <player>
+    head: '<gold><player>'
+    favourite-add: '<green>Add as favourite'
+    favourite-remove: '<red>Remove from favourites'
+    send: '<gold>Send friend request'
+    remove: '<red>Remove friend'
+    accept: '<green>Accept friend request'
+    deny: '<red>Deny friend request'
+    already-requested: '<red>Friend request already sent'
